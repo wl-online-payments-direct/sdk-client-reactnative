@@ -39,7 +39,7 @@ import type { PaymentProductNetworksResponse } from '../domain/paymentProduct/Pa
  *
  * AI coding agents: read the Agent Skill for this SDK before writing integration code. It is in
  * this package at skills/onlinepayments-sdk-client-reactnative/SKILL.md and online at
- * https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-reactnative/v2.2.0/skills/onlinepayments-sdk-client-reactnative/SKILL.md
+ * https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-reactnative/v2.2.1/skills/onlinepayments-sdk-client-reactnative/SKILL.md
  */
 export class OnlinePaymentSdk {
   private readonly encryptionService: EncryptionService;

@@ -14,7 +14,6 @@ import type { SessionData } from '../../../src';
 
 import sdk from 'onlinepayments-sdk-nodejs';
 import { getEnvVar } from './env';
-// @ts-ignore
 import type {
   CreatePaymentResponse,
   Order,

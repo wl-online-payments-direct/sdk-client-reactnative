@@ -16,6 +16,7 @@ import { getConfiguration, getSessionDetails } from '../setup';
 import { createTokenRequest, getApiClientSpyMock, getEnvVar } from '../utils';
 import { CreditCardTokenRequest, init, OnlinePaymentSdk } from '../../../src';
 import { publicKeyResponse } from '../../__fixtures__/public-key-response';
+import { futureExpiryDate } from '../../testUtils/expiryDate';
 
 const SDK_MERCHANT_ID = getEnvVar('VITE_ONLINEPAYMENTS_SDK_MERCHANT_ID');
 
@@ -35,7 +36,7 @@ describe('CreditCardTokenRequest', () => {
   it('CreateToken succeeds with valid token request data', async () => {
     tokenRequest.setCardNumber('4567350000427977');
     tokenRequest.setCardholderName('Darwin Núñez');
-    tokenRequest.setExpiryDate('1236');
+    tokenRequest.setExpiryDate(futureExpiryDate('MMyy'));
     tokenRequest.setSecurityCode('123');
     tokenRequest.setProductPaymentId(1);
 
@@ -72,14 +73,14 @@ describe('CreditCardTokenRequest', () => {
   it('EncryptTokenRequest returns correct values map', () => {
     tokenRequest.setCardNumber('4567350000427977');
     tokenRequest.setCardholderName('Darwin Núñez');
-    tokenRequest.setExpiryDate('1236');
+    tokenRequest.setExpiryDate(futureExpiryDate('MMyy'));
     tokenRequest.setSecurityCode('123');
     tokenRequest.setProductPaymentId(1);
 
     expect(tokenRequest.getValues()).toStrictEqual({
       cardNumber: '4567350000427977',
       cardholderName: 'Darwin Núñez',
-      expiryDate: '1236',
+      expiryDate: futureExpiryDate('MMyy'),
       cvv: '123',
       paymentProductId: 1,
     });
@@ -132,7 +133,7 @@ describe('CreditCardTokenRequest', () => {
 
     tokenRequest.setCardNumber('4567350000427977');
     tokenRequest.setCardholderName('Darwin Núñez');
-    tokenRequest.setExpiryDate('1236');
+    tokenRequest.setExpiryDate(futureExpiryDate('MMyy'));
     tokenRequest.setSecurityCode('123');
     tokenRequest.setProductPaymentId(1);
 

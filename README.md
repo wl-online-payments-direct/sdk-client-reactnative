@@ -99,7 +99,7 @@ read it before writing code that uses the SDK.
 - In your project, after installation:
   `node_modules/onlinepayments-sdk-client-reactnative/skills/onlinepayments-sdk-client-reactnative/SKILL.md`
 - Online, for this SDK version:
-  https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-reactnative/v2.2.0/skills/onlinepayments-sdk-client-reactnative/SKILL.md
+  https://raw.githubusercontent.com/wl-online-payments-direct/sdk-client-reactnative/v2.2.1/skills/onlinepayments-sdk-client-reactnative/SKILL.md
 
 To load it in every session, add this line to your project's `AGENTS.md` or `CLAUDE.md`:
 

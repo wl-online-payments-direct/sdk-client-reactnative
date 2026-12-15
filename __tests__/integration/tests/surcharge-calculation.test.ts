@@ -13,7 +13,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import {
-  awaitTimes,
+  callNTimes,
   createSdkClient,
   getApiClientSpyMock,
   getEnvVar,
@@ -145,7 +145,7 @@ describe.skip('GetSurchargeCalculation', () => {
 
     const spy = getApiClientSpyMock('post', withSurchargeCalculationResponse);
 
-    await awaitTimes(3, () =>
+    await callNTimes(3, () =>
       session.getSurchargeCalculation(
         amountOfMoneyForCacheTest,
         cardWithSurchargeToken

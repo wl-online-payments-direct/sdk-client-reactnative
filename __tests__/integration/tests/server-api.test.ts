@@ -16,6 +16,7 @@ import { cardNumber } from '../../__fixtures__/card_number';
 import { cardPaymentProductJson } from '../../__fixtures__/payment-product-json';
 import { getConfiguration, getSessionDetails } from '../setup';
 import { createPaymentFromSdk, getEnvVar, getSessionFromSdk } from '../utils';
+import { futureExpiryDate } from '../../testUtils/expiryDate';
 import {
   init,
   OnlinePaymentSdk,
@@ -65,7 +66,7 @@ describe('Server Api', () => {
     request.getField('cardNumber').setValue(cardNumber);
     request.getField('cardholderName').setValue('Test cardholder name');
     request.getField('cvv').setValue('123');
-    request.getField('expiryDate').setValue('12/2036');
+    request.getField('expiryDate').setValue(futureExpiryDate('MM/yyyy'));
 
     const encryptedData = await session.encryptPaymentRequest(request);
 

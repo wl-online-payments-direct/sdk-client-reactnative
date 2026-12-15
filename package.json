@@ -1,6 +1,6 @@
 {
   "name": "onlinepayments-sdk-client-reactnative",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
   "author": "Online Payments",
   "description": "A React Native package to communicate with the Online Payments platform",
@@ -62,8 +62,8 @@
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-prettier": "^5.0.1",
-    "node-forge": "^1.4.0",
-    "onlinepayments-sdk-nodejs": "^9.2.0",
+    "node-forge": "^1.4.3",
+    "onlinepayments-sdk-nodejs": "^11.1.0",
     "prettier": "^3.3.3",
     "react": "18.2.0",
     "react-native": "0.74.4",
@@ -71,7 +71,7 @@
     "rollup-plugin-dts": "^6.1.1",
     "rollup-plugin-esbuild": "^6.1.1",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.50.1",
+    "typescript-eslint": "^8.74.0",
     "vitest": "4.1.12",
     "vitest-mock-extended": "^3.1.0"
   },

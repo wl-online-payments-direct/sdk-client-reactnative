@@ -17,6 +17,7 @@ import type { BasicPaymentProductsDto } from '../apiModels/paymentProduct/BasicP
 import {
   AccountOnFile,
   AccountOnFileAttribute,
+  AccountOnFileAttributeStatus,
   BasicPaymentProduct,
   BasicPaymentProducts,
   PaymentProduct,
@@ -99,9 +100,25 @@ export class DefaultPaymentProductFactory implements PaymentProductFactory {
       dto.paymentProductId,
       Formatter.applyMask(mask, alias) ?? alias,
       dto.attributes.map(
-        (a) => new AccountOnFileAttribute(a.key, a.value, a.status)
+        (a) =>
+          new AccountOnFileAttribute(
+            a.key,
+            a.value ?? '',
+            this.parseAttributeStatus(a.status)
+          )
       )
     );
+  }
+
+  private parseAttributeStatus(status?: string): AccountOnFileAttributeStatus {
+    switch (status) {
+      case AccountOnFileAttributeStatus.READ_ONLY:
+        return AccountOnFileAttributeStatus.READ_ONLY;
+      case AccountOnFileAttributeStatus.MUST_WRITE:
+        return AccountOnFileAttributeStatus.MUST_WRITE;
+      default:
+        return AccountOnFileAttributeStatus.CAN_WRITE;
+    }
   }
 
   createPaymentProductField(dto: PaymentProductFieldDto): PaymentProductField {

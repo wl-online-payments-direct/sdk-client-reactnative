@@ -15,13 +15,12 @@ import type { SdkResponse } from '../../../src';
 import type { ApiClient } from '../../../src/infrastructure/interfaces/ApiClient';
 import { DefaultApiClient } from '../../../src/infrastructure/DefaultApiClient';
 
-type ApiClientSpyMethod = 'get' | 'post';
-
 /**
- * Returns a spy for `ApiClient.get` or `ApiClient.post`.
+ * Returns a spy on the given `ApiClient` method of `DefaultApiClient`. The
+ * spy resolves with a successful response that holds `data`.
  */
-export function getApiClientSpyMock<Data>(
-  method: ApiClientSpyMethod,
+export function getApiClientSpyMock<Method extends keyof ApiClient, Data>(
+  method: Method,
   data: Data
 ) {
   const stub: SdkResponse<Data> = { success: true, status: 200, data };

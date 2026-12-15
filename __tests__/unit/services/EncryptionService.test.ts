@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Do not remove or alter the notices in this preamble.
  *
  * This software is owned by Worldline and may not be be altered, copied, reproduced, republished, uploaded, posted, transmitted or distributed in any way, without the prior written consent of Worldline.
@@ -19,6 +19,7 @@ import { DefaultEncryptionService } from '../../../src/services/DefaultEncryptio
 import { PaymentRequest, CreditCardTokenRequest } from '../../../src';
 import { CacheManager } from '../../../src/infrastructure/utils/CacheManager';
 import { TestApiClient } from '../testUtils/TestApiClient';
+import { futureExpiryDate } from '../../testUtils/expiryDate';
 import { PublicKeyResponse, ResponseError } from '../../../src';
 import { DefaultPaymentProductFactory } from '../../../src/infrastructure/factories/DefaultPaymentProductFactory';
 import type { EncryptionProvider } from '../../../src/infrastructure/encryption/EncryptionProvider';
@@ -68,7 +69,7 @@ describe('DefaultEncryptionService', () => {
       );
     const request = new PaymentRequest(paymentProduct);
     request.setValue('cvv', '123');
-    request.setValue('expiryDate', '12/2026');
+    request.setValue('expiryDate', futureExpiryDate('MM/yyyy'));
     request.setValue('cardNumber', '4242424242424242');
     return request;
   };

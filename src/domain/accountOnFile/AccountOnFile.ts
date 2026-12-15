@@ -52,21 +52,23 @@ export class AccountOnFile {
   }
 
   getWritableAttributes(): AccountOnFileAttribute[] {
-    return this.attributes.filter(
-      (attribute) => attribute.status !== AccountOnFileAttributeStatus.READ_ONLY
-    );
+    return this.attributes.filter((attribute) => !this.isReadOnly(attribute));
   }
 
   getReadOnlyAttributes(): AccountOnFileAttribute[] {
-    return this.attributes.filter(
-      (attribute) => attribute.status === AccountOnFileAttributeStatus.READ_ONLY
-    );
+    return this.attributes.filter((attribute) => this.isReadOnly(attribute));
   }
 
   isWritable(fieldId: string): boolean {
+    const attribute = this.attributeByKey[fieldId];
+
+    return !attribute || !this.isReadOnly(attribute);
+  }
+
+  private isReadOnly(attribute: AccountOnFileAttribute): boolean {
     return (
-      this.attributeByKey[fieldId]?.status !==
-      AccountOnFileAttributeStatus.READ_ONLY
+      attribute.status === AccountOnFileAttributeStatus.READ_ONLY &&
+      !!attribute.value
     );
   }
 }

@@ -22,6 +22,7 @@ import { paymentContext } from '../../__fixtures__/payment-context';
 import { publicKeyResponse } from '../../__fixtures__/public-key-response';
 import { getConfiguration, getSessionDetails } from '../setup';
 import { callNTimes, getApiClientSpyMock } from '../utils';
+import { futureExpiryDate } from '../../testUtils/expiryDate';
 import {
   init,
   OnlinePaymentSdk,
@@ -123,7 +124,7 @@ describe('EncryptPaymentRequest', () => {
 
     request.getField('cardholderName').setValue('Test cardholder name');
     request.getField('cvv').setValue('123');
-    request.getField('expiryDate').setValue('12/2036');
+    request.getField('expiryDate').setValue(futureExpiryDate('MM/yyyy'));
 
     await expect(session.encryptPaymentRequest(request)).rejects.toThrowError(
       'The payment request is not valid.'
@@ -136,7 +137,7 @@ describe('EncryptPaymentRequest', () => {
 
     request.getField('cardholderName').setValue('Test cardholder name');
     request.getField('cvv').setValue('123');
-    request.getField('expiryDate').setValue('12/2036');
+    request.getField('expiryDate').setValue(futureExpiryDate('MM/yyyy'));
 
     await expect(session.encryptPaymentRequest(request)).rejects.toThrowError(
       'The payment request is not valid.'
@@ -150,7 +151,7 @@ describe('EncryptPaymentRequest', () => {
 
     request.getField('cardholderName').setValue('Test cardholder name');
     request.getField('cvv').setValue('123');
-    request.getField('expiryDate').setValue('12/2036');
+    request.getField('expiryDate').setValue(futureExpiryDate('MM/yyyy'));
     request.getField('cardNumber').setValue('4242424242424241');
 
     await expect(session.encryptPaymentRequest(request)).rejects.toThrowError(
@@ -203,7 +204,7 @@ describe('EncryptPaymentRequest', () => {
     request.getField('cardNumber').setValue(cardNumber);
     request.getField('cardholderName').setValue('Test cardholder name');
     request.getField('cvv').setValue('123');
-    request.getField('expiryDate').setValue('12/2036');
+    request.getField('expiryDate').setValue(futureExpiryDate('MM/yyyy'));
 
     return request;
   };

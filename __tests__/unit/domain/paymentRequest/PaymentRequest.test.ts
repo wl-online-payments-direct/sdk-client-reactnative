@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Do not remove or alter the notices in this preamble.
  *
  * This software is owned by Worldline and may not be be altered, copied, reproduced, republished, uploaded, posted, transmitted or distributed in any way, without the prior written consent of Worldline.
@@ -21,6 +21,7 @@ import { DefaultEncryptionService } from '../../../../src/services/DefaultEncryp
 import type { EncryptionService } from '../../../../src/services/interfaces/EncryptionService';
 import { CacheManager } from '../../../../src/infrastructure/utils/CacheManager';
 import { TestApiClient } from '../../testUtils/TestApiClient';
+import { futureExpiryDate } from '../../../testUtils/expiryDate';
 import {
   AccountOnFile,
   InvalidArgumentError,
@@ -192,7 +193,7 @@ describe('validate', () => {
 
   it('should return empty `errors` and `isValid` when all fields set correctly', () => {
     paymentRequest.setValue('cardNumber', '7822551678890142249');
-    paymentRequest.setValue('expiryDate', '11/2026');
+    paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yyyy'));
     paymentRequest.setValue('cvv', '123');
     paymentRequest.setValue('cardholderName', 'test');
 
@@ -249,7 +250,7 @@ describe('validate', () => {
       );
     paymentRequest.setAccountOnFile(accountOnFileWithCanWriteCardholderName);
     paymentRequest.setValue('cardNumber', '7822551678890142249');
-    paymentRequest.setValue('expiryDate', '11/2026');
+    paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yyyy'));
     paymentRequest.setValue('cvv', '123');
 
     const validationResult = paymentRequest.validate();
@@ -264,7 +265,7 @@ describe('validate', () => {
         accountOnFileWithMustWriteCvvJson
       );
     paymentRequest.setAccountOnFile(accountOnFileWithMustWriteCvv);
-    paymentRequest.setValue('expiryDate', '11/2026');
+    paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yyyy'));
 
     const validationResult = paymentRequest.validate();
 
@@ -279,7 +280,7 @@ describe('validate', () => {
       );
     paymentRequest.setAccountOnFile(accountOnFileWithCanWriteCardholderName);
     paymentRequest.setValue('cardNumber', '4567350000427977');
-    paymentRequest.setValue('expiryDate', '11/2026');
+    paymentRequest.setValue('expiryDate', futureExpiryDate('MM/yyyy'));
     paymentRequest.setValue('cvv', '123');
     paymentRequest.setValue('cardholderName', 'x'); // too short, minLength is 2
 
